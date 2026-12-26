@@ -5,7 +5,6 @@ import { ThemeProvider } from "./context/ThemeContext";
 import AuthModal from "./components/AuthModal";
 import Loader from "./components/Loader";
 import { ConfirmProvider } from "./context/ConfirmContext";
-import { Analytics } from "@vercel/analytics/next";
 
 const LandingPage = lazy(() => import("./pages/LandingPage"));
 const DashboardPage = lazy(() => import("./pages/DashboardPage"));
@@ -19,7 +18,6 @@ function RouteFallback() {
 
 export default function App() {
   return (
-    <Analytics>
       <ThemeProvider>
         <AuthProvider>
           <ConfirmProvider>
@@ -69,6 +67,5 @@ export default function App() {
           </ConfirmProvider>
         </AuthProvider>
       </ThemeProvider>
-    </Analytics>
   );
 }

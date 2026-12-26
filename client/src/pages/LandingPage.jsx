@@ -5,7 +5,7 @@ import { ArrowRight, LayoutDashboard, Sparkles } from "lucide-react";
 import Navbar from "../components/Navbar";
 import LandingFeaturesGrid from "../components/landing/LandingFeaturesGrid";
 import { useAuth } from "../context/AuthContext";
-import HowItWorksSection from "../components/home/HowItWorksSection";
+import HowItWorksSection from "../components/Home/HowItWorksSection";
 
 
 

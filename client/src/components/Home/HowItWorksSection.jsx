@@ -1,4 +1,3 @@
-// client/src/components/home/HowItWorksSection.jsx
 import { memo } from "react";
 import { motion } from "framer-motion";
 import {
@@ -11,72 +10,105 @@ import {
   ScanSearch,
   ShieldCheck,
   Sparkles,
+  Gauge,
+  Bug,
+  Camera,
+  FileCheck2,
 } from "lucide-react";
 
 const STEPS = [
   {
     step: "01",
-    title: "Add & Verify Your Site",
+    title: "Connect Your Website",
     description:
-      "Enter your staging or live website URL and confirm authorization. Built-in SSRF protection validates DNS before launching any browser.",
+      "Add your staging or live URL. Verify authorization with built-in URL validation and SSRF protection.",
     icon: ShieldCheck,
-    accent: "from-violet-600 to-indigo-700",
-    tag: "SSRF-Safe",
+    tag: "Secure Setup",
+    accent: "from-violet-600 to-indigo-600",
   },
   {
     step: "02",
-    title: "Discover Pages Automatically",
+    title: "Discover Website Pages",
     description:
-      "Our headless Playwright crawler maps internal links, forms, buttons, and HTTP statuses up to your configured depth and page limit.",
+      "Automatically crawl internal pages and discover links, forms and navigation paths using Playwright.",
     icon: ScanSearch,
-    accent: "from-purple-600 to-violet-700",
-    tag: "Playwright Crawler",
+    tag: "Smart Crawling",
+    accent: "from-indigo-600 to-blue-600",
   },
   {
     step: "03",
-    title: "Run Live Scans & Evidence",
+    title: "Run Automated Tests",
     description:
-      "Watch real-time Socket.IO progress as TestPilot AI checks broken links, console errors, and layouts—capturing screenshot proof for every check.",
+      "Execute browser checks, detect broken links and console errors, capture screenshots and track live progress.",
     icon: FlaskConical,
-    accent: "from-indigo-600 to-violet-700",
-    tag: "Live Socket.IO",
+    tag: "Live Testing",
+    accent: "from-blue-600 to-cyan-600",
   },
   {
     step: "04",
-    title: "AI Diagnosis & Export",
+    title: "Analyze & Export Results",
     description:
-      "Get root-cause explanations, priority fix steps, scan-to-scan comparisons, and shareable DOC, HTML, or JSON reports named after your project.",
+      "Review failures, inspect evidence, get AI-assisted diagnosis and export detailed testing reports.",
     icon: Sparkles,
-    accent: "from-amber-400 to-yellow-500",
-    tag: "One-Click Export",
+    tag: "Smart Reports",
+    accent: "from-amber-500 to-orange-500",
   },
 ];
 
-// Replace these URLs with your actual live links / YouTube demo whenever ready
+const CAPABILITIES = [
+  {
+    icon: Globe,
+    title: "Website Crawling",
+    description: "Discover internal pages",
+  },
+  {
+    icon: Bug,
+    title: "Bug Detection",
+    description: "Identify website issues",
+  },
+  {
+    icon: Camera,
+    title: "Visual Evidence",
+    description: "Screenshot-based results",
+  },
+  {
+    icon: Gauge,
+    title: "Scan Monitoring",
+    description: "Track live test progress",
+  },
+  {
+    icon: FileCheck2,
+    title: "QA Reports",
+    description: "Export scan results",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Secure Scanning",
+    description: "Validate target URLs",
+  },
+];
+
 const RESOURCES = [
   {
-    title: "Watch Quick Walkthrough",
-    subtitle: "2-min demo on YouTube",
-    href: "https://www.youtube.com/@your-channel-or-demo",
+    title: "Project Demo",
+    subtitle: "Explore TestPilot AI",
+    href: "https://aiwebsitetesting.vercel.app/",
     icon: PlayCircle,
-    badge: "Video",
-    external: true,
+    badge: "Live",
   },
   {
-    title: "Live Developer Portfolio",
-    subtitle: "abhiakhadeport.netlify.app",
-    href: "https://abhiakhadeport.netlify.app",
+    title: "Developer Portfolio",
+    subtitle: "abhijitakhadeport.netlify.app",
+    href: "https://abhiakhadeport.netlify.app/",
     icon: Globe,
-    badge: "Website",
-    external: true,
+    badge: "Portfolio",
   },
   {
-    title: "Source Code & Docs",
-    subtitle: "github.com/Abhiakhade",
+    title: "Source Code",
+    subtitle: "Explore GitHub projects",
     href: "https://github.com/Abhiakhade",
     icon: BookOpen,
     badge: "GitHub",
-    external: true,
   },
 ];
 
@@ -84,56 +116,67 @@ const HowItWorksSection = memo(function HowItWorksSection({ onGetStarted }) {
   return (
     <section
       id="how-it-works"
-      className="relative py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
+      className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8"
     >
-      {/* Section Header */}
-      <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/70 dark:border-amber-300/35 bg-[#FEF9C3]/85 dark:bg-amber-400/15 px-3 py-1 text-[11px] font-semibold text-indigo-950 dark:text-[#FEF08A] backdrop-blur-sm mb-4">
-          <Sparkles className="h-3.5 w-3.5" />
-          Simple 4-Step Workflow
+      {/* Header */}
+      <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-10">
+        <span className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-violet-200 bg-violet-50 px-3 py-1 text-[10px] font-bold text-violet-700 dark:border-violet-400/20 dark:bg-violet-400/10 dark:text-violet-300">
+          <Sparkles className="h-3 w-3" />
+          HOW IT WORKS
         </span>
-        <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-indigo-950 dark:text-white">
-          How TestPilot AI Works
+
+        <h2 className="text-2xl font-extrabold tracking-tight text-slate-950 dark:text-white sm:text-3xl lg:text-4xl">
+          Quality Testing,{" "}
+          <span className="bg-gradient-to-r from-violet-600 to-indigo-500 bg-clip-text text-transparent">
+            Made Simple.
+          </span>
         </h2>
-        <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-          From URL to shareable QA report in minutes—no test scripts or manual
-          browser setup required.
+
+        <p className="mx-auto mt-2 max-w-xl text-xs leading-relaxed text-slate-600 dark:text-slate-400 sm:text-sm">
+          From website discovery to actionable QA reports. Automate your testing
+          workflow with TestPilot AI.
         </p>
       </div>
 
-      {/* 4 Step Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-        {STEPS.map((item, idx) => {
+      {/* Workflow */}
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
+        {STEPS.map((item, index) => {
           const Icon = item.icon;
+
           return (
             <motion.article
               key={item.step}
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.35, delay: idx * 0.06 }}
-              className="group relative flex flex-col rounded-3xl border border-white/80 dark:border-white/10 bg-gradient-to-b from-[#FAF8FF]/90 to-[#F3EEFF]/80 dark:from-[#1A1538]/85 dark:to-[#130F29]/85 backdrop-blur-xl p-5 sm:p-6 shadow-sm shadow-violet-950/5 dark:shadow-black/30 hover:border-amber-400/70 dark:hover:border-amber-300/40 transition"
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{
+                duration: 0.3,
+                delay: index * 0.05,
+              }}
+              className="group relative flex flex-col rounded-2xl border border-slate-200/80 bg-white/80 p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-violet-300 hover:shadow-lg hover:shadow-violet-500/5 dark:border-white/10 dark:bg-[#17152b]/80 dark:hover:border-violet-400/40"
             >
-              <div className="flex items-center justify-between gap-2 mb-4">
+              <div className="mb-3 flex items-center justify-between">
                 <div
-                  className={`flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br ${item.accent} text-white shadow-md`}
+                  className={`flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br ${item.accent} text-white shadow-md`}
                 >
-                  <Icon className="h-5 w-5" />
+                  <Icon className="h-4 w-4" />
                 </div>
-                <span className="text-xs font-extrabold tracking-wider text-violet-700/70 dark:text-[#FEF08A]/80">
+
+                <span className="text-[10px] font-bold tracking-widest text-slate-400 dark:text-slate-500">
                   STEP {item.step}
                 </span>
               </div>
 
-              <h3 className="text-base font-bold text-indigo-950 dark:text-white">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                 {item.title}
               </h3>
-              <p className="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed flex-1">
+
+              <p className="mt-1.5 flex-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
                 {item.description}
               </p>
 
-              <div className="mt-4 pt-3 border-t border-violet-950/10 dark:border-white/10">
-                <span className="inline-block rounded-lg border border-amber-300/70 dark:border-amber-300/30 bg-[#FEF9C3]/80 dark:bg-amber-400/10 px-2.5 py-0.5 text-[10px] font-semibold text-indigo-950 dark:text-[#FEF08A]">
+              <div className="mt-3 border-t border-slate-100 pt-2.5 dark:border-white/10">
+                <span className="inline-flex rounded-md bg-violet-50 px-2 py-1 text-[9px] font-semibold text-violet-700 dark:bg-violet-400/10 dark:text-violet-300">
                   {item.tag}
                 </span>
               </div>
@@ -142,60 +185,105 @@ const HowItWorksSection = memo(function HowItWorksSection({ onGetStarted }) {
         })}
       </div>
 
-      {/* Video Demo & Useful Links Strip */}
-      <div className="mt-10 rounded-3xl border border-white/80 dark:border-white/10 bg-gradient-to-r from-[#F4EFFF]/90 via-[#FAF8FF]/90 to-[#FEFCE8]/90 dark:from-[#1C163B]/90 dark:via-[#14102E]/90 dark:to-[#1E1938]/90 backdrop-blur-2xl p-5 sm:p-6 shadow-sm">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4">
+      {/* Capabilities */}
+      <div className="mt-8 sm:mt-10">
+        <div className="mb-4 flex items-center justify-between gap-3">
           <div>
-            <h3 className="text-sm sm:text-base font-bold text-indigo-950 dark:text-white">
-              Resources, Demo Video & Links
+            <h3 className="text-sm font-bold text-slate-900 dark:text-white sm:text-base">
+              Built for Smarter QA
             </h3>
-            <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-              Learn more about the architecture, watch a quick walkthrough, or
-              explore the source.
+            <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+              Essential capabilities in one testing platform.
             </p>
           </div>
+
+          <Sparkles className="h-4 w-4 text-violet-500" />
+        </div>
+
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+          {CAPABILITIES.map((item) => {
+            const Icon = item.icon;
+
+            return (
+              <div
+                key={item.title}
+                className="flex items-center gap-2.5 rounded-xl border border-slate-200/80 bg-white/70 p-3 transition hover:border-violet-300 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-violet-400/30"
+              >
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-violet-50 text-violet-600 dark:bg-violet-400/10 dark:text-violet-300">
+                  <Icon className="h-4 w-4" />
+                </div>
+
+                <div className="min-w-0">
+                  <p className="truncate text-[11px] font-bold text-slate-800 dark:text-slate-200">
+                    {item.title}
+                  </p>
+                  <p className="mt-0.5 text-[9px] text-slate-500 dark:text-slate-400">
+                    {item.description}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Resources */}
+      <div className="mt-8 rounded-2xl border border-slate-200/80 bg-gradient-to-r from-violet-50/80 to-indigo-50/80 p-4 dark:border-white/10 dark:from-[#1b1735] dark:to-[#17152b] sm:mt-10 sm:p-5">
+        <div className="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+          <div>
+            <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+              Explore TestPilot AI
+            </h3>
+            <p className="mt-1 text-[11px] text-slate-600 dark:text-slate-400">
+              Explore the platform, portfolio and development resources.
+            </p>
+          </div>
+
           {onGetStarted && (
             <button
               type="button"
               onClick={onGetStarted}
-              className="self-start lg:self-auto inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-700 hover:from-violet-500 hover:to-indigo-600 px-4 py-2 text-xs font-semibold text-white ring-1 ring-amber-200/50 shadow-sm transition cursor-pointer"
+              className="inline-flex w-fit items-center gap-2 rounded-lg bg-gradient-to-r from-violet-600 to-indigo-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:from-violet-500 hover:to-indigo-500"
             >
-              <span>Try It on Your Site</span>
-              <ArrowRight className="h-3.5 w-3.5 text-[#FEF08A]" />
+              Start Testing
+              <ArrowRight className="h-3.5 w-3.5" />
             </button>
           )}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
           {RESOURCES.map((res) => {
             const Icon = res.icon;
+
             return (
               <a
                 key={res.title}
                 href={res.href}
-                target={res.external ? "_blank" : undefined}
-                rel={res.external ? "noreferrer noopener" : undefined}
-                className="group flex items-center justify-between gap-3 rounded-2xl border border-violet-950/10 dark:border-white/10 bg-white/75 dark:bg-white/[0.04] hover:bg-[#FEF9C3]/65 dark:hover:bg-white/[0.09] hover:border-amber-400/70 dark:hover:border-amber-300/40 p-3.5 transition"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex min-w-0 items-center justify-between gap-2 rounded-xl border border-slate-200/80 bg-white/70 p-3 transition hover:border-violet-300 hover:bg-white dark:border-white/10 dark:bg-white/[0.03] dark:hover:bg-white/[0.07]"
               >
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-amber-300/70 dark:border-amber-300/30 bg-[#FEF9C3] dark:bg-amber-400/15 text-violet-800 dark:text-[#FEF08A]">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-violet-100 text-violet-700 dark:bg-violet-400/10 dark:text-violet-300">
                     <Icon className="h-4 w-4" />
                   </div>
+
                   <div className="min-w-0">
-                    <div className="flex items-center gap-1.5">
-                      <p className="text-xs font-bold text-indigo-950 dark:text-white truncate">
-                        {res.title}
-                      </p>
-                      <span className="rounded-md bg-violet-100 dark:bg-white/10 px-1.5 py-0.5 text-[9px] font-semibold text-violet-800 dark:text-slate-300">
-                        {res.badge}
-                      </span>
-                    </div>
-                    <p className="text-[11px] text-slate-600 dark:text-slate-400 truncate">
+                    <p className="truncate text-xs font-bold text-slate-900 dark:text-white">
+                      {res.title}
+                    </p>
+                    <p className="truncate text-[10px] text-slate-500 dark:text-slate-400">
                       {res.subtitle}
                     </p>
                   </div>
                 </div>
-                <ExternalLink className="h-3.5 w-3.5 shrink-0 text-slate-500 dark:text-slate-400 group-hover:text-violet-700 dark:group-hover:text-[#FEF08A] transition" />
+
+                <div className="flex shrink-0 items-center gap-1">
+                  <span className="rounded bg-violet-50 px-1.5 py-0.5 text-[9px] font-semibold text-violet-700 dark:bg-violet-400/10 dark:text-violet-300">
+                    {res.badge}
+                  </span>
+                  <ExternalLink className="h-3 w-3 text-slate-400 transition group-hover:text-violet-500" />
+                </div>
               </a>
             );
           })}
