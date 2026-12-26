@@ -1,4 +1,49 @@
+
+# Dependencies
 node_modules/
-dist/
+
+# Environment variables and secrets
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+*serviceAccount*.json
+firebase-adminsdk*.json
+
+# Build output
+dist/
+build/
+coverage/
+
+# Testing output
+playwright-report/
+test-results/
+.nyc_output/
+
+# Runtime uploads and generated files
+server/uploads/*
+!server/uploads/.gitkeep
+
+# Logs
+logs/
 *.log
+npm-debug.log*
+
+# Cache
+.cache/
+.vite/
+.eslintcache/
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+server/uploads/screenshots/*
+!server/uploads/screenshots/.gitkeep
+# Hosting
+.vercel/
