@@ -5,6 +5,9 @@ import { ArrowRight, LayoutDashboard, Sparkles } from "lucide-react";
 import Navbar from "../components/Navbar";
 import LandingFeaturesGrid from "../components/landing/LandingFeaturesGrid";
 import { useAuth } from "../context/AuthContext";
+import HowItWorksSection from "../components/home/HowItWorksSection";
+
+
 
 const HERO_IMAGE = "/images/hero-bg.jpg"; // make sure filename matches in client/public/images/
 
@@ -135,6 +138,8 @@ export default function LandingPage() {
         <div className="mt-12 sm:mt-16">
           <LandingFeaturesGrid />
         </div>
+
+        <HowItWorksSection onGetStarted={() => navigate("/dashboard")} />
       </main>
     </div>
   );
