@@ -7,6 +7,8 @@ import mongoose from "mongoose";
 import routes from "./routes/index.js";
 import { SCREENSHOT_ROOT } from "./services/scanQueue.js";
 import { errorHandler, notFoundHandler } from "./middleware/errorMiddleware.js";
+import feedbackRoutes from "./routes/feedbackRoutes.js";
+
 
 export function createApp(clientOrigin = "http://localhost:5173") {
   const app = express();
@@ -51,7 +53,7 @@ export function createApp(clientOrigin = "http://localhost:5173") {
 
   app.use("/uploads/screenshots", express.static(SCREENSHOT_ROOT));
   app.use("/api", routes);
-
+app.use("/api/feedback", feedbackRoutes);
   app.use(notFoundHandler);
   app.use(errorHandler);
 

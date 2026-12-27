@@ -1,4 +1,4 @@
-// client/src/pages/LandingPage.jsx
+
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight, LayoutDashboard, Sparkles } from "lucide-react";
@@ -7,6 +7,9 @@ import LandingFeaturesGrid from "../components/landing/LandingFeaturesGrid";
 import { useAuth } from "../context/AuthContext";
 import HowItWorksSection from "../components/Home/HowItWorksSection";
 
+import HomeAiAgentBar from "../components/Home/HomeAiAgentBar";
+import DevelopmentProcess from "../components/Home/DevelopmentProcess";
+import FeedbackSection from "../components/Home/FeedbackSection";
 
 
 const HERO_IMAGE = "/images/hero-bg.jpg"; // make sure filename matches in client/public/images/
@@ -134,12 +137,13 @@ export default function LandingPage() {
             </motion.div>
           </motion.div>
         </motion.section>
-
         <div className="mt-12 sm:mt-16">
           <LandingFeaturesGrid />
         </div>
-
         <HowItWorksSection onGetStarted={() => navigate("/dashboard")} />
+        <HomeAiAgentBar onNavigate={(path) => navigate(path)} />
+        <DevelopmentProcess />
+        <FeedbackSection />
       </main>
     </div>
   );
