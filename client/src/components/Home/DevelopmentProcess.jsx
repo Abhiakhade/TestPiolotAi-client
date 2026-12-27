@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const steps = [
   {
@@ -50,12 +50,37 @@ const steps = [
 
 export default function DevelopmentProcess() {
   const [activeStep, setActiveStep] = useState(0);
+  const hoverTimer = useRef(null);
 
   const active = steps[activeStep];
   const progress = ((activeStep + 1) / steps.length) * 100;
 
-  const handleNext = () => {
-    setActiveStep((current) => (current + 1) % steps.length);
+  const selectStep = (index) => {
+    setActiveStep(index);
+  };
+
+  const handleHover = (index) => {
+    clearTimeout(hoverTimer.current);
+
+    hoverTimer.current = setTimeout(() => {
+      setActiveStep(index);
+    }, 100);
+  };
+
+  useEffect(() => {
+    return () => clearTimeout(hoverTimer.current);
+  }, []);
+
+  const handleKeyDown = (event, index) => {
+    if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+      event.preventDefault();
+      selectStep((index + 1) % steps.length);
+    }
+
+    if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+      event.preventDefault();
+      selectStep((index - 1 + steps.length) % steps.length);
+    }
   };
 
   return (
@@ -64,7 +89,7 @@ export default function DevelopmentProcess() {
       <div className="pointer-events-none absolute -right-40 top-0 h-80 w-80 rounded-full bg-amber-500/5 blur-[100px]" />
 
       <div className="relative mx-auto max-w-7xl">
-        {/* Section Header */}
+        {/* Header */}
         <div className="mb-10 flex flex-col justify-between gap-5 border-b border-neutral-900/10 pb-7 dark:border-white/10 sm:mb-14 sm:flex-row sm:items-end">
           <div>
             <div className="mb-3 flex items-center gap-2">
@@ -107,7 +132,7 @@ export default function DevelopmentProcess() {
 
         {/* Main Content */}
         <div className="grid items-center gap-9 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-          {/* Interactive Steps */}
+          {/* Steps */}
           <div className="order-2 lg:order-1">
             <div className="divide-y divide-neutral-900/10 dark:divide-white/10">
               {steps.map((step, index) => {
@@ -117,15 +142,18 @@ export default function DevelopmentProcess() {
                   <button
                     key={step.title}
                     type="button"
-                    onClick={() => setActiveStep(index)}
+                    onMouseEnter={() => handleHover(index)}
+                    onFocus={() => selectStep(index)}
+                    onClick={() => selectStep(index)}
+                    onKeyDown={(event) => handleKeyDown(event, index)}
                     aria-pressed={isActive}
                     className={`group flex w-full items-center justify-between gap-3 py-5 text-left transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ${
-                      isActive ? "opacity-100" : "opacity-50 hover:opacity-100"
+                      isActive ? "opacity-100" : "opacity-45 hover:opacity-100"
                     }`}
                   >
                     <div className="flex min-w-0 items-center gap-4 sm:gap-6">
                       <span
-                        className={`shrink-0 text-xs font-bold tabular-nums transition-colors ${
+                        className={`shrink-0 text-xs font-bold tabular-nums ${
                           isActive
                             ? "text-amber-600 dark:text-amber-400"
                             : "text-neutral-400 dark:text-white/30"
@@ -168,7 +196,7 @@ export default function DevelopmentProcess() {
               })}
             </div>
 
-            {/* Active Step Description */}
+            {/* Active Description */}
             <div
               className="mt-7 border-t border-neutral-900/10 pt-6 dark:border-white/10"
               aria-live="polite"
@@ -180,28 +208,6 @@ export default function DevelopmentProcess() {
               <p className="mt-3 max-w-lg text-sm leading-7 text-neutral-600 dark:text-white/60 sm:text-base">
                 {active.description}
               </p>
-
-              <button
-                type="button"
-                onClick={handleNext}
-                className="mt-5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-neutral-900 transition-colors hover:text-amber-600 dark:text-white dark:hover:text-amber-400"
-              >
-                Next step
-                <svg
-                  className="h-4 w-4"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M5 12h14m-6-6 6 6-6 6"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </button>
             </div>
           </div>
 
@@ -217,12 +223,12 @@ export default function DevelopmentProcess() {
                   className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ease-out ${
                     activeStep === index
                       ? "scale-100 opacity-100"
-                      : "pointer-events-none scale-105 opacity-0"
+                      : "pointer-events-none scale-110 opacity-0"
                   }`}
                 />
               ))}
 
-              {/* Image Overlay */}
+              {/* Overlay */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-black/10" />
 
               {/* Top Label */}
@@ -232,52 +238,30 @@ export default function DevelopmentProcess() {
               </div>
 
               {/* Bottom Content */}
-              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-8">
-                <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-400">
-                    {active.eyebrow}
-                  </p>
+              <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8">
+                <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-400">
+                  {active.eyebrow}
+                </p>
 
-                  <h3 className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-                    {active.title}
-                  </h3>
+                <h3 className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+                  {active.title}
+                </h3>
 
-                  <p className="mt-2 text-xs text-white/65 sm:text-sm">
-                    Step {activeStep + 1} of {steps.length}
-                  </p>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={handleNext}
-                  aria-label="View next development stage"
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white backdrop-blur-md transition-all hover:rotate-[-45deg] hover:bg-amber-500 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
-                >
-                  <svg
-                    className="h-5 w-5"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M7 17 17 7M7 7h10v10"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </button>
+                <p className="mt-2 text-xs text-white/65 sm:text-sm">
+                  Step {activeStep + 1} of {steps.length}
+                </p>
               </div>
             </div>
 
-            {/* Image Progress Indicators */}
+            {/* Progress Indicators */}
             <div className="mt-4 flex gap-2">
               {steps.map((step, index) => (
                 <button
                   key={step.title}
                   type="button"
-                  onClick={() => setActiveStep(index)}
+                  onMouseEnter={() => handleHover(index)}
+                  onFocus={() => selectStep(index)}
+                  onClick={() => selectStep(index)}
                   aria-label={`View ${step.title}`}
                   aria-pressed={activeStep === index}
                   className={`h-1 rounded-full transition-all duration-300 ${
@@ -288,6 +272,10 @@ export default function DevelopmentProcess() {
                 />
               ))}
             </div>
+
+            <p className="mt-3 text-[10px] uppercase tracking-widest text-neutral-400 dark:text-white/30">
+              Explore our process by hovering or selecting a step
+            </p>
           </div>
         </div>
       </div>

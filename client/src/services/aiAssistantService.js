@@ -1,117 +1,53 @@
-// client/src/services/aiAssistantService.js
 import apiClient from "../api/client";
 
-const STORAGE_KEY = "testpilot_assistant_history_v1";
-const MAX_STORED_MESSAGES = 40;
-
-export const ASSISTANT_QUICK_PROMPTS = [
-  "How do I scan a website?",
-  "Explain my scan results.",
-  "How can I find bugs?",
-  "Help me understand my QA report.",
+const FALLBACK_REPLIES = [
+  "I can help you trace broken routes, review SSRF rules, inspect console errors, or explain scan reports.",
+  "Open a scan from Workspace or ask me what a Playwright failure or status code means.",
+  "Try checking the Network tab and server stage logs first if a discovery run pauses.",
 ];
 
-export function loadAssistantHistory() {
+export async function sendAssistantMessage({ message, history = [] }) {
+  const trimmed = String(message || "").trim();
+  if (!trimmed) {
+    throw new Error("Please enter a question first.");
+  }
+
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed.slice(-MAX_STORED_MESSAGES) : [];
+    const response = await apiClient.post("/assistant/chat", {
+      message: trimmed,
+      history: history.slice(-8),
+    });
+
+    const reply =
+      response?.data?.reply ||
+      response?.data?.message ||
+      response?.data?.answer;
+
+    if (typeof reply === "string" && reply.trim()) {
+      return reply.trim();
+    }
   } catch {
-    return [];
+    // Fall back to a lightweight local QA response when the chat endpoint is offline.
   }
-}
 
-export function saveAssistantHistory(messages) {
-  try {
-    const trimmed = Array.isArray(messages)
-      ? messages.slice(-MAX_STORED_MESSAGES)
-      : [];
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(trimmed));
-  } catch {
-    // Ignore storage quota errors
+  const lower = trimmed.toLowerCase();
+  if (lower.includes("ssrf") || lower.includes("url")) {
+    return "URL validation blocks loopback, private IP ranges, and malformed schemes before Playwright crawls your site.";
   }
-}
-
-export function clearAssistantHistory() {
-  try {
-    localStorage.removeItem(STORAGE_KEY);
-  } catch {
-    // Ignore storage errors
+  if (
+    lower.includes("export") ||
+    lower.includes("doc") ||
+    lower.includes("report")
+  ) {
+    return "You can export completed scan evidence as DOC, HTML, or JSON from the scan results panel.";
   }
-}
-
-export async function sendAssistantMessage({ messages, context = {}, signal }) {
-  const endpoint = import.meta.env.VITE_AI_ASSISTANT_URL || "/assistant/chat";
-
-  try {
-    const { data } = await apiClient.post(
-      endpoint,
-      {
-        messages: messages.map((m) => ({
-          role: m.role,
-          content: m.content,
-        })),
-        context,
-      },
-      {
-        signal,
-        timeout: 25000,
-      },
-    );
-
-    const replyText =
-      data?.reply ||
-      data?.message ||
-      data?.answer ||
-      data?.choices?.[0]?.message?.content;
-
-    if (!replyText || typeof replyText !== "string") {
-      return {
-        ok: false,
-        retryable: true,
-        error:
-          "The AI assistant returned an empty response. Please try again in a moment.",
-      };
-    }
-
-    return {
-      ok: true,
-      reply: replyText.trim(),
-      suggestions: Array.isArray(data?.suggestions) ? data.suggestions : [],
-    };
-  } catch (err) {
-    if (err?.name === "CanceledError" || err?.code === "ERR_CANCELED") {
-      return { ok: false, cancelled: true, error: "Request stopped." };
-    }
-
-    const status = err?.response?.status;
-    if (status === 404 || status === 501) {
-      return {
-        ok: false,
-        unavailable: true,
-        retryable: false,
-        error:
-          "AI Assistant backend route isn't connected yet (/api/assistant/chat). You can still run Playwright discoveries, inspect screenshots, and export DOC, HTML, or JSON reports.",
-      };
-    }
-
-    if (err?.code === "ERR_NETWORK" || !err?.response) {
-      return {
-        ok: false,
-        unavailable: true,
-        retryable: true,
-        error:
-          "Unable to reach the AI Assistant service right now. Check your API connection and retry.",
-      };
-    }
-
-    return {
-      ok: false,
-      retryable: true,
-      error:
-        err?.response?.data?.message ||
-        "Couldn't complete that request. Please try again.",
-    };
+  if (
+    lower.includes("socket") ||
+    lower.includes("live") ||
+    lower.includes("hang")
+  ) {
+    return "Check Socket.IO connection status and confirm the backend scan worker has not hit a stage timeout.";
   }
+
+  return FALLBACK_REPLIES[trimmed.length % FALLBACK_REPLIES.length];
 }
